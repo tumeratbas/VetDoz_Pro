@@ -166,7 +166,7 @@
 
   function sourcesHtml(d) {
     const items = d.src.map((k) => SRC[k]).filter(Boolean)
-      .map(([t, u]) => '<li><a href="' + esc(encodeURI(u)) + '" target="_blank" rel="noopener">' + esc(t) + "</a></li>").join("");
+      .map(([t, u]) => (u ? '<li><a href="' + esc(encodeURI(u)) + '" target="_blank" rel="noopener">' + esc(t) + "</a></li>" : "<li>" + esc(t) + "</li>")).join("");
     return items ? "<details><summary>Kaynaklar (" + d.src.length + ")</summary><div><ul class=\"src\">" + items +
       '</ul><p class="muted">Kaynaklar dozlar içindir; hazır konsantrasyon seçenekleri yaygın formlardır, kutudan doğrulayın.</p></div></details>' : "";
   }

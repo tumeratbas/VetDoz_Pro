@@ -1,7 +1,7 @@
 /* VetDoz Pro – çevrimdışı destek.
    Önce ağ: doz düzeltmeleri hekimlere hemen ulaşır; ağ yoksa son kopya kullanılır.
    Dosyaları her güncellediğinizde SURUM değerini artırın. */
-const SURUM = "vetdoz-3.0.0";
+const SURUM = "vetdoz-3.2.0";
 const FILES = ["./", "index.html", "style.css", "drugs.js", "calc.js", "app.js", "kontrol.html",
   "manifest.webmanifest", "icon-192.png", "icon-512.png", "apple-touch-icon.png"];
 

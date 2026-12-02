@@ -2,9 +2,10 @@
    R(ad, alt, üst, varsayılan, birim, sıklık, yol, ek)
    birim: mg/kg · mcg/kg · g/kg · U/kg · mEq/kg · mL/kg  |  hayvan başı: mg · mcg
    Her düzenlemeden sonra sw.js içindeki sürüm numarasını artırın. */
-const DATA_DATE = "01.12.2026";
+const DATA_DATE = "02.12.2026";
 const MV = "https://www.msdvetmanual.com/multimedia/table/", MK = "https://www.merckvetmanual.com/multimedia/table/";
 const SRC = {
+  plumb:["Plumb's Veterinary Drug Handbook, 10. baskı (hekimin sağladığı PDF)",""],
   pen:["MSD Vet Manual – Penisilinler",MV+"dosages-of-penicillins"],
   staph:["MSD Vet Manual – Antistafilokokal ilaçlar",MV+"dosages-of-antistaphylococcal-antimicrobials"],
   quin:["MSD Vet Manual – Kinolonlar",MV+"dosages-of-quinolones"],
@@ -78,7 +79,7 @@ D("Ampisilin","Ampisilin sodyum","Antibiyotik","Ampsilin Ampisina",
 D("Ampisilin-Sulbaktam","Ampisilin + sulbaktam","Antibiyotik","Alfasid Sulcid Duocid",
  {b:[R("IV",10,30,20,"mg/kg","q6–8h","IV")]},[],["pen"],{vial:true,note:["Ticari ad – etken madde eşleşmesini kutudan doğrulayın."],old:"Eski sürümde Alfasid q12h idi; kaynakta aralık q6–8h."});
 D("Amoksisilin","Amoksisilin","Antibiyotik","Largopen",{b:[R("Genel",11,30,20,"mg/kg","q8–24h","PO / SC / IV")]},[M(50,"250 mg/5 mL → 50 mg/mL"),T(500),M(150,"150 mg/mL enjeksiyon")],["pen"]);
-D("Meropenem","Meropenem","Antibiyotik","Meronem",{b:[R("Subkutan",8,8,8,"mg/kg","q12h","SC"),R("Damar içi",12,24,12,"mg/kg","q8h","IV")]},[],["pen"],{vial:true,note:["Rezerve antibiyotik; ampirik kullanılmaz, kültür-antibiyogram ile seçin."]});
+D("Meropenem","Meropenem","Antibiyotik","Meronem",{k:[R("Çoklu dirençli sistemik/yumuşak doku (Plumb's)",10,10,10,"mg/kg","q12h","SC / IM / IV")],d:[R("SC (Plumb's)",8.5,8.5,8.5,"mg/kg","q12h","SC"),R("Damar içi (Plumb's)",24,25,24,"mg/kg","q8–12h","IV")]},[],["pen","plumb"],{vial:true,old:"Eski sürümde kedi için 8 mg/kg SC ve 12–24 mg/kg IV q8h vardı; Plumb's kedi için 10 mg/kg q12h (SC/IM/IV) veriyor. Köpek dozu için ilacı köpekte tekrar kontrol edin: Plumb's 8,5 mg/kg SC q12h veya 24 mg/kg IV q12h / 25 mg/kg IV q8h der.",note:["Rezerve antibiyotik; ampirik kullanılmaz, kültür-antibiyogram ile seçin."]});
 D("İmipenem-Silastatin","İmipenem","Antibiyotik","Tienam",{b:[R("IV",5,5,5,"mg/kg","q6–8h","IV")]},[],["pen"],{vial:true,note:["Rezerve antibiyotik. Nöbet eşiğini düşürebilir."]});
 D("Sefazolin","Cefazolin","Antibiyotik","Sef Sefazol Cefamezin",
  {b:[R("Genel",15,35,25,"mg/kg","q6–8h","IM / SC / IV")]},[M(285.7,"1 g / 3,5 mL → 285,7 mg/mL")],["ceph"],{vial:true,
@@ -124,7 +125,7 @@ D("Rifampisin","Rifampin","Antibiyotik","Rifcap",{b:[R("Kombinasyonda",5,10,5,"m
 
 /* ───── ANTİFUNGAL ───── */
 D("İtrakonazol","Itraconazole","Antifungal","Itraspor",{k:[R("Genel",5,10,5,"mg/kg","q24h","PO")],d:[R("Sistemik",5,10,5,"mg/kg","q24h","PO"),R("Deri (AAHA)",5,5,5,"mg/kg","q24h","PO")]},[T(100,"100 mg kapsül"),M(10)],["fung","aahaF"]);
-D("Flukonazol","Fluconazole","Antifungal","Triflucan",{k:[R("Genel (Merck)",10,20,10,"mg/kg","q12h","PO")],d:[R("Deri (AAHA)",5,10,5,"mg/kg","q24h","PO"),R("Sistemik (Merck)",10,20,10,"mg/kg","q12h","PO")]},[T(50),T(100),T(150)],["fung","aahaF"]);
+D("Flukonazol","Fluconazole","Antifungal","Triflucan",{k:[R("Sistemik mikoz (Plumb's; pratikte 50 mg/kedi)",10,15,10,"mg/kg","q12h","PO"),R("Malassezia / dermatofit (Plumb's)",5,5,5,"mg/kg","q12h","PO")],d:[R("Sistemik mikoz (Plumb's)",5,10,5,"mg/kg","q12–24h","PO / IV"),R("Malassezia / dermatofit (Plumb's)",2.5,5,2.5,"mg/kg","q24h","PO")]},[T(50),T(100),T(150)],["fung","aahaF","plumb"],{old:"Eski sürümde köpek ve kedi için 10–20 mg/kg q12h yazıyordu; Plumb's köpekte 5–10 mg/kg (q12–24h), kedide 10 mg/kg q12h (en çok 15) veriyor."});
 D("Terbinafin","Terbinafine","Antifungal","Lamisil",{k:[R("Genel",10,30,30,"mg/kg","q24h","PO")],d:[R("Deri (AAHA)",30,40,30,"mg/kg","q24h","PO"),R("Genel (Merck)",10,30,30,"mg/kg","q24h","PO")]},[T(125),T(250)],["fung","aahaF"]);
 D("Ketokonazol","Ketoconazole","Antifungal","",{k:[R("Genel",10,10,10,"mg/kg","q24h","PO")],d:[R("Deri (AAHA)",5,10,5,"mg/kg","q24h","PO")]},[T(200)],["fung","aahaF"],{warn:["Karaciğer toksisitesi ve ilaç etkileşimleri açısından dikkat."]});
 
@@ -152,13 +153,13 @@ D("Sülfadimetoksin","Sulfadimethoxine","Antiparaziter","Koksidiyoz",{d:[R("Isos
 /* ───── ANTİEMETİK ───── */
 D("Maropitant","Maropitant","Antiemetik","Cerenia Prevomax",{k:[R("Enjeksiyon",1,1,1,"mg/kg","q24h","SC / IV yavaş")],d:[R("Akut kusma – enjeksiyon",1,1,1,"mg/kg","q24h","SC / IV yavaş"),R("Akut kusma – oral",2,2,2,"mg/kg","q24h","PO"),R("Taşıt tutması (maks. 2 gün)",8,8,8,"mg/kg","q24h","PO")]},
  [M(10),T(16),T(24),T(60),T(160)],["emet","acat"],{note:["Hızlı IV uygulama ciddi hipotansiyon yapabilir; soğuk saklanan ürün SC’de daha az ağrılıdır."]});
-D("Metoklopramid","Metoclopramide","Antiemetik","Metpamid Metamid Primperan",{b:[R("Bolus / oral",0.1,0.5,0.5,"mg/kg","q6–8h","IM / SC / PO"),R("CRI",0.01,0.02,0.01,"mg/kg","saatte (CRI)","IV")]},[M(5,"10 mg/2 mL ampul → 5 mg/mL"),M(1,"5 mg/5 mL şurup → 1 mg/mL"),T(10)],["emet"],{note:["Kedide antiemetik etkisi zayıftır. GI obstrüksiyonda kullanmayın."]});
+D("Metoklopramid","Metoclopramide","Antiemetik","Metpamid Metamid Primperan",{b:[R("Bolus / oral",0.1,0.5,0.5,"mg/kg","q6–8h","IM / SC / PO"),R("CRI (Plumb's, köpek)",0.04,0.09,0.04,"mg/kg","saatte (CRI)","IV")]},[M(5,"10 mg/2 mL ampul → 5 mg/mL"),M(1,"5 mg/5 mL şurup → 1 mg/mL"),T(10)],["emet","plumb"],{old:"Eski CRI dozu 0,01–0,02 mg/kg/saat idi; Plumb's köpekte 0,04–0,09 mg/kg/saat (1–2 mg/kg/gün) veriyor.",note:["Kedide antiemetik etkisi zayıftır. GI obstrüksiyonda kullanmayın."]});
 D("Ondansetron","Ondansetron","Antiemetik","Zofran",{b:[R("IV (MSD)",0.1,0.15,0.1,"mg/kg","q8–12h","IV"),R("Oral (MSD)",0.1,0.2,0.2,"mg/kg","q12–24h","PO"),R("Oral yüksek doz (derleme)",0.5,1,0.5,"mg/kg","q12–24h","PO")]},
  [M(2,"4 mg/2 mL ampul → 2 mg/mL"),T(4),T(8)],["emet","gicons"],{old:"Eski sürümdeki 0,5 mg/kg yüksek oral aralığa uyar; IV için MSD dozu 0,1–0,15 mg/kg."});
 D("Dolasetron","Dolasetron","Antiemetik","",{b:[R("IV",0.6,1,0.6,"mg/kg","q24h","IV")]},[M(20)],["emet"]);
 D("Granisetron","Granisetron","Antiemetik","Kytril",{b:[R("IV",0.1,0.15,0.1,"mg/kg","q8–12h","IV"),R("Oral",0.5,1,0.5,"mg/kg","q12h","PO")]},[M(1),T(1)],["emet"]);
 D("Klorpromazin","Chlorpromazine","Antiemetik","Largactil",{b:[R("Genel",0.5,0.5,0.5,"mg/kg","q6–8h","IV / IM / SC")]},[M(5),M(25)],["emet"],{warn:["Hipotansiyon ve sedasyon; hipovolemide dikkat."]});
-D("Proklorperazin","Prochlorperazine","Antiemetik","",{b:[R("IM",0.1,0.1,0.1,"mg/kg","q6–8h","IM"),R("Oral",1,1,1,"mg/kg","q12h","PO")]},[],["emet"]);
+D("Proklorperazin","Prochlorperazine","Antiemetik","",{b:[R("Antiemetik (Plumb's)",0.1,0.5,0.1,"mg/kg","q6–8h","SC")]},[],["emet","plumb"],{old:"Eski sürümde oral 1 mg/kg q12h vardı; Plumb's yalnızca 0,1–0,5 mg/kg SC q6–8h veriyor."});
 D("Dimenhidrinat","Dimenhydrinate","Antiemetik","Dramamine",{b:[R("Genel",4,8,4,"mg/kg","q6–8h","PO / IM / IV")]},[M(50),T(50)],["emet","hist2"]);
 
 /* ───── SİNDİRİM ───── */
@@ -247,14 +248,14 @@ D("Amlodipin","Amlodipine","Kalp","Norvasc",{k:[R("Kedi başına",0.625,1.25,0.6
 D("Atenolol","Atenolol","Kalp","Tensinor",{k:[R("Kedi başına",3.125,6.25,6.25,"mg","q8–12h","PO")],d:[R("Köpek",0.2,1,0.25,"mg/kg","q12h","PO")]},[T(25),T(50)],["card2"]);
 D("Sotalol","Sotalol","Kalp","Darob",{b:[R("Antiaritmik",1,2.5,1,"mg/kg","q12h","PO")]},[T(80)],["card2"]);
 D("Diltiazem","Diltiazem","Kalp","Diltizem",{k:[R("Kedi başına",7.5,7.5,7.5,"mg","q8h","PO")],d:[R("Hızlı salınımlı",0.5,2.5,0.5,"mg/kg","q8h","PO")]},[T(30),T(60)],["card2"]);
-D("Digoksin","Digoxin","Kalp","",{d:[R("Köpek (aşağı yuvarlayın)",0.003,0.011,0.003,"mg/kg","q12h","PO")]},[T(0.25),M(0.05)],["card2"],{warn:["Dar terapötik aralık; serum düzeyi izleyin."]});
+D("Digoksin","Digoxin","Kalp","",{d:[R("Köpek (aşağı yuvarlayın)",0.003,0.011,0.003,"mg/kg","q12h","PO",{max:0.25})]},[T(0.25),M(0.05)],["card2","plumb"],{warn:["Dar terapötik aralık; serum düzeyi izleyin. Plumb's: dozda köpek başına 0,25 mg üst sınırı aşılmaz."]});
 D("Sildenafil","Sildenafil","Kalp","Viagra Revatio",{k:[R("Pulmoner HT",1,2,1,"mg/kg","q12h","PO")],d:[R("Pulmoner HT",1,3,1,"mg/kg","q8–12h","PO")]},[T(20),T(25),T(50)],["card2"]);
 D("Klopidogrel","Clopidogrel","Kalp","Plavix",{k:[R("Kedi başına",18.75,18.75,18.75,"mg","q24h","PO")],d:[R("Yükleme (tek)",10,10,10,"mg/kg","tek","PO"),R("İdame",1,2,1,"mg/kg","q24h","PO")]},[T(75)],["card2"]);
 
 /* ───── SOLUNUM ───── */
 D("Doksapram","Doxapram","Solunum","Dopram",{b:[R("Solunum uyarımı",1,5,1,"mg/kg","gerektiğinde","IV")]},[M(20)],["stim"]);
-D("Terbutalin","Terbutaline","Solunum","Bricanyl",{k:[R("Enjeksiyon",0.1,0.1,0.1,"mg/kg","q4h","SC"),R("Evde kriz dozu",0.01,0.01,0.01,"mg/kg","gerektiğinde","SC"),R("Oral – kedi başına",0.625,0.625,0.625,"mg","q12h","PO")],d:[R("Enjeksiyon",0.1,0.1,0.1,"mg/kg","q4h","SC"),R("Oral",0.03,0.03,0.03,"mg/kg","q8h","PO")]},[M(0.5),T(2.5)],["airway"]);
-D("Teofilin","Theophylline","Solunum","Theo-Dur",{k:[R("Oral",3,3,3,"mg/kg","q12h","PO"),R("Uzun salınımlı",25,25,25,"mg/kg","günde toplam","PO")],d:[R("Oral",5,7,5,"mg/kg","q8h","PO"),R("Uzun salınımlı",20,20,20,"mg/kg","günde toplam","PO"),R("Enjeksiyon",10,10,10,"mg/kg","gerektiğinde","IV yavaş / IM")]},[T(200),T(300)],["xanth"]);
+D("Terbutalin","Terbutaline","Solunum","Bricanyl",{k:[R("Astım krizi (Plumb's)",0.01,0.01,0.01,"mg/kg","gerektiğinde","SC / IM / yavaş IV"),R("Oral – kedi başına (Plumb's)",0.625,0.625,0.625,"mg","q8–12h","PO")],d:[R("Hiperkalemi (Plumb's)",0.01,0.01,0.01,"mg/kg","tek doz, 5–10 dk","IV"),R("Oral – köpek başına (Plumb's)",0.625,5,0.625,"mg","q8–12h","PO"),R("Tokolitik (Plumb's)",0.03,0.03,0.03,"mg/kg","q8h","PO")]},[M(0.5),T(2.5)],["airway","plumb"],{old:"Eski sürümde enjeksiyon 0,1 mg/kg q4h SC idi: bu, Plumb's dozunun (0,01 mg/kg) 10 katı.",warn:["Enjeksiyon dozu 0,01 mg/kg’dır (0,1 değil). Birimi kontrol edin."]});
+D("Teofilin","Theophylline","Solunum","Theo-Dur",{k:[R("Hızlı salınımlı (Plumb's)",4.25,4.25,4.25,"mg/kg","q12h","PO"),R("Uzun salınımlı (Plumb's, akşam)",15,25,15,"mg/kg","q24h","PO")],d:[R("Hızlı salınımlı (Plumb's)",9,9,9,"mg/kg","q8h","PO"),R("Uzun salınımlı (Plumb's)",5,20,10,"mg/kg","q12–24h","PO"),R("Enjeksiyon",10,10,10,"mg/kg","gerektiğinde","IV yavaş / IM")]},[T(200),T(300)],["xanth","plumb"]);
 D("Aminofilin","Aminophylline","Solunum","Aminocardol",{k:[R("IV",5,5,5,"mg/kg","gerektiğinde","IV yavaş"),R("Oral",5,5,5,"mg/kg","q12h","PO")],d:[R("IV",10,10,10,"mg/kg","gerektiğinde","IV yavaş"),R("Oral",10,10,10,"mg/kg","q8h","PO")]},[M(24)],["xanth"]);
 
 /* ───── KORTİKOSTEROİD / ANTİHİSTAMİNİK ───── */
@@ -276,15 +277,15 @@ D("Lipid emülsiyon %20","IV lipid","Toksikoloji","Intralipid",{b:[R("Bolus",1.5
 /* ───── VİTAMİN ───── */
 D("Siyanokobalamin (B12)","Cobalamin","Vitamin","Dodeks Dodex",{k:[R("Enjeksiyon · 6 hafta, 1 ay sonra 1 doz",250,250,250,"mcg","haftada 1","SC"),R("Oral · 12 hafta",250,250,250,"mcg","q24h","PO")],
  d:[R("Oral · kilo bandına göre",0,0,0,"mcg","q24h","PO",{bands:[[10,250],[45,1000],[999,2000]]}),R("Enjeksiyon (ırk boyutuna göre)",250,1500,250,"mcg","haftada 1","SC")]},[M(1,"1000 mcg/mL"),M(0.5,"500 mcg/mL")],["b12"]);
-D("Folik asit","Folate","Vitamin","Folbiol",{k:[R("Kedi başına · 4 hafta",200,200,200,"mcg","q24h","PO")],d:[R("Köpek başına · 4 hafta",0,0,0,"mcg","q24h","PO",{bands:[[19.99,200],[999,400]]})]},[T(5,"5 mg tablet (Folbiol)")],["fol"],{old:"Eski sürümdeki 5 mg/kg kaynak dozunun kat kat üstünde ve “1/4 tablet” ifadesiyle çelişiyordu."});
+D("Folik asit","Folate","Vitamin","Folbiol",{k:[R("Kedi başına (Plumb's: 400 mcg–1 mg)",400,1000,400,"mcg","q24h","PO")],d:[R("Köpek başına · 4 hafta",0,0,0,"mcg","q24h","PO",{bands:[[19.99,200],[999,400]]})]},[T(5,"5 mg tablet (Folbiol)")],["fol"],{old:"Eski sürümdeki 5 mg/kg kaynak dozunun kat kat üstünde ve “1/4 tablet” ifadesiyle çelişiyordu."});
 
 /* ───── ESKİ SÜRÜMDEN: KAYNAĞI DOĞRULANAMAYANLAR ───── */
 const U=(n,a,cat,alias,reg,why,x)=>D(n,a,cat,alias,reg,[],[],Object.assign({status:"unverified",why},x||{}));
 U("Dekort – klinik kaydı","Deksametazon","Kortikosteroid","Dekort",{b:[R("Eski sürüm",0.3,0.3,0.3,"mg/kg","tek doz / acil","—")]},"0,3 mg/kg için kaynak bulunamadı.",{forms:[M(4,"8 mg/2 mL → 4 mg/mL"),M(2)]});
-U("Novosef (Seftriakson)","Ceftriaxone","Antibiyotik","Novosef Rocephin",{b:[R("Eski sürüm",35,50,35,"mg/kg","q24h","—")]},"Seftriakson için bu taramada veteriner kaynağına ulaşılamadı.",{forms:[M(350,"350 mg/mL (klinik pratiği)")],vial:true});
+D("Novosef (Seftriakson)","Ceftriaxone","Antibiyotik","Novosef Rocephin",{k:[R("Duyarlı enfeksiyon (Plumb's)",25,25,25,"mg/kg","q12h","IM / SC")],d:[R("Duyarlı enfeksiyon (Plumb's)",50,50,50,"mg/kg","q12–24h","IM / SC")]},[M(350,"350 mg/mL (klinik pratiği)")],["plumb"],{vial:true,old:"Eski sürümde 35–50 mg/kg q24h vardı (kaynaksız). Plumb's kedi 25 mg/kg q12h, köpek 50 mg/kg q12–24h (farmakokinetik çalışmaya dayalı) veriyor.",note:["Toz flakonu sulandırdıktan sonra son konsantrasyona göre hesaplayın."]});
 U("Ucran","Etken madde doğrulanamadı","Diüretik","Ucran",{b:[R("Eski sürüm",2,2,2,"mg/kg","belirtilmemiş","—")]},"Ürünün etken maddesi ve dozu doğrulanamadı.");
 U("Infex","Etken madde doğrulanamadı","Antibiyotik","Infex İnfex",{b:[R("Eski sürüm",10,10,10,"mg/kg","q24h","—")]},"Ürünün etken maddesi ve dozu doğrulanamadı.");
 U("Mopem","Etken madde doğrulanamadı","Pratik Klinik","Mopem",{b:[R("Eski sürüm",0.1,0.1,0.1,"mL/kg","q12h","—")]},"Etken madde ve konsantrasyon bilinmiyor.");
-U("Melatonin","Melatonin","Hormon / Destek","",{k:[R("Eski sürüm – kedi başına",3,3,3,"mg","q24h","PO")]},"Kaynak doğrulaması yapılamadı.");
+D("Melatonin","Melatonin","Hormon / Destek","",{k:[R("Uyku bozukluğu, kedi başına (Plumb's)",1.5,6,3,"mg","q24h","PO")]},[T(3),T(5)],["plumb"]);
 U("Bemix","B kompleks","Vitamin","Bemix",{k:[R("Eski sürüm – kedi başına",1,1,1,"mL","gerektiğinde","—")]},"Ürün dozu için kaynak doğrulaması yapılamadı.");
 D("Blemisin","Doğrulanmalı","Onkoloji","Blemisin Bleomisin",{},[],[],{status:"blocked",why:"Eski sürüm mg/m² dozunu kiloyla çarpıyordu (20 kattan fazla hata). Etken madde, birim (U veya mg) ve doz onkoloji kaynağından doğrulanana kadar hesaplama kapalıdır."});

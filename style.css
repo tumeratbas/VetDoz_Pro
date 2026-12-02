@@ -1,9 +1,10 @@
 :root{
-  --bg:#070c17; --s1:#0e172a; --s2:#15213b; --s3:#1e2e4f; --line:#243557;
-  --tx:#eef2f9; --mut:#93a3c0; --acc:#5eead4; --acc-ink:#04201c;
-  --warn:#fbbf24; --warn-bg:#2b2109; --bad:#fb7185; --bad-bg:#2e0f18;
-  --r:14px;
-  color-scheme:dark;
+  --bg:#e9eef5; --s1:#f8fafc; --s2:#eef2f8; --s3:#dce4f0; --line:#d0d9e7;
+  --tx:#0f1b33; --mut:#566685; --acc:#0f766e; --acc-ink:#ffffff;
+  --navy:#12284c; --navy2:#0a1b36; --mint:#5eead4;
+  --warn:#b45309; --warn-bg:#fef3c7; --bad:#be123c; --bad-bg:#ffe4e9;
+  --r:16px; --shadow:0 1px 2px rgba(15,27,51,.06),0 6px 18px rgba(15,27,51,.05);
+  color-scheme:light;
 }
 *{box-sizing:border-box;margin:0;padding:0}
 [hidden]{display:none!important}
@@ -158,6 +159,66 @@ ul.notes{list-style:none;display:flex;flex-direction:column;gap:6px}
 @media (max-height:520px){ .top{position:static} }
 @media (prefers-reduced-motion:reduce){ *{transition:none!important;scroll-behavior:auto!important} }
 
+/* ───── Aydınlık tema (v3.2) ───── */
+body{background:linear-gradient(180deg,#dfe8f3 0,var(--bg) 340px) fixed;letter-spacing:-.005em}
+input,select{background:#fff}
+input:focus,select:focus{border-color:var(--acc)}
+button{background:#fff;box-shadow:0 1px 1px rgba(15,27,51,.05)}
+button:hover{border-color:#b7c4d9}
+.top{background:#f8fafc;box-shadow:0 1px 0 var(--line),0 6px 20px rgba(15,27,51,.05)}
+.brand h1{color:var(--navy);font-weight:800}
+.brand h1 span{color:var(--acc)}
+.tabs{background:rgba(248,250,252,.96);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);box-shadow:0 -6px 20px rgba(15,27,51,.06)}
+.tabs button{background:none;box-shadow:none;border-radius:12px}
+.tabs button.on{background:#dff3f0;color:var(--acc)}
+.tabs button[data-tab=acil]{color:var(--bad)}
+.tabs button[data-tab=acil].on{background:var(--bad-bg)}
+.species{background:var(--s2)}
+.species button{background:none;box-shadow:none}
+.species button.on{background:var(--navy);color:#fff}
+.weight input::placeholder{color:#8a9bb8}
+.presets button.on{background:#dff3f0}
+.card,.druglist .drug{box-shadow:var(--shadow)}
+.drug.on{background:#fff;border-color:var(--acc);box-shadow:0 0 0 2px #bfe9e3}
+.tag{background:var(--s3)}
+.tag.warn{background:#fde9b0;color:#8a4b06}
+.tag.bad{background:#ffd2db;color:#9f1239}
+.chip.on{color:#fff}
+.opt.on{background:#dff3f0;border-color:var(--acc);color:#064e47}
+.primary{background:var(--acc);border-color:var(--acc);color:#fff}
+.msg.warn{background:var(--warn-bg);border-color:#f0cf7a;color:#7a4a05}
+.msg.danger{background:var(--bad-bg);border-color:#f3a3b4;color:#8a1030}
+.need{background:#fffbeb;border-color:#e0a42a}
+.need h3{color:#92560a}
+.dose-row input.bad{color:var(--bad);border-color:var(--bad)}
+.row .vol{color:var(--acc)}
+.fav.on{color:#d97706;border-color:#d97706;background:#fff7e6}
+.result{background:linear-gradient(160deg,var(--navy) 0,var(--navy2) 100%);border:1px solid #1f3d6e;color:#eef3fb;box-shadow:0 10px 28px rgba(18,40,76,.28)}
+.result .who{color:#9db2d6}
+.result .big{color:var(--mint)}
+.result .sub{color:#fff}
+.result .facts span{background:rgba(255,255,255,.1);color:#dbe6f6}
+.result button{background:rgba(255,255,255,.1);border-color:rgba(255,255,255,.22);color:#fff;box-shadow:none}
+.result button:hover{background:rgba(255,255,255,.18)}
+.result .primary{background:var(--mint);border-color:var(--mint);color:#04302b}
+.result .msg.warn{background:rgba(251,191,36,.14);border-color:rgba(251,191,36,.5);color:#fde68a}
+.result .msg.danger{background:rgba(251,113,133,.16);border-color:rgba(251,113,133,.55);color:#ffd5dc}
+.result.out{background:linear-gradient(160deg,#5b1226,#3a0b19);border-color:#b4234a}
+.result.out .big{color:#ffd5dc}
+.result .syringe{background:rgba(255,255,255,.04);border-radius:12px;padding:8px 6px 2px}
+#peek{background:var(--navy);border-color:var(--navy);color:#fff;box-shadow:0 10px 28px rgba(18,40,76,.35)}
+#peek strong{color:var(--mint)}
+#peek.out{background:#ffe4e9;border-color:var(--bad);color:#6b0f26}
+#peek.out strong{color:#9f1239}
+#toast{background:var(--navy);color:#fff}
+.empty h2{color:var(--navy)}
+.foot a{color:var(--acc)}
+@media (min-width:860px){.top{box-shadow:0 1px 0 var(--line),0 8px 24px rgba(15,27,51,.05)}}
+@media print{
+  .result{background:#fff!important;color:#000!important;border:1px solid #000;box-shadow:none}
+  .result *{color:#000!important;background:none!important}
+  .card,.druglist .drug{box-shadow:none}
+}
 .print-only{display:none}
 @media print{
   :root{color-scheme:light;--tx:#000;--mut:#333;--acc:#000;--warn-bg:#fff;--bad-bg:#fff}

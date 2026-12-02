@@ -62,7 +62,7 @@ tr{break-inside:avoid}
     });
   });
   document.getElementById("rows").innerHTML=h;
-  document.getElementById("sources").innerHTML=keys.map(k=>'<li><a href="'+esc(encodeURI(SRC[k][1]))+'">'+esc(SRC[k][0])+"</a></li>").join("");
+  document.getElementById("sources").innerHTML=keys.map(k=>'<li>'+(SRC[k][1]?'<a href="'+esc(encodeURI(SRC[k][1]))+'">'+esc(SRC[k][0])+"</a>":esc(SRC[k][0]))+"</li>").join("");
   document.getElementById("meta").textContent="Veri tarihi: "+DATA_DATE+" · "+DRUGS.length+" kayıt · "+count+" doz satırı";
 })();
 </script>
