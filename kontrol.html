@@ -54,7 +54,7 @@ tr{break-inside:avoid}
         if(i===0){
           const st=d.status?'<div class="flag">'+(d.status==="blocked"?"HESAP KAPALI":"KAYNAK DOĞRULANAMADI")+": "+esc(d.why)+"</div>":"";
           const notes=[...(d.warn||[]),...(d.note||[])].map(n=>"<div>"+esc(n)+"</div>").join("");
-          const old=d.old?"<div><em>Eski sürüm farkı: "+esc(d.old)+"</em></div>":"";
+          const old="";
           h+='<td rowspan="'+rows.length+'">'+esc(d.forms.map(f=>f.l).join(" · "))+'</td><td rowspan="'+rows.length+'">'+st+old+notes+'</td><td rowspan="'+rows.length+'">'+d.src.map(k=>"["+sn(k)+"]").join(" ")+"</td>";
         }
         h+='<td class="ok"></td></tr>';

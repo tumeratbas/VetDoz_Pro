@@ -2,6 +2,7 @@
 (function (root) {
   "use strict";
 
+  let LOCALE = "tr-TR";
   const EPS = 1e-9;
   const WEIGHT_MAX = 120;                 // üstü hesaplanmaz
   const WEIGHT_WARN = { k: 12, d: 90 };   // üstü uyarı
@@ -22,7 +23,7 @@
     const a = Math.abs(n);
     let d = digits;
     if (d == null) d = a >= 100 ? 1 : a >= 1 ? 2 : a >= 0.1 ? 3 : 4;
-    return n.toLocaleString("tr-TR", { maximumFractionDigits: d, useGrouping: false });
+    return n.toLocaleString(LOCALE, { maximumFractionDigits: d, useGrouping: false });
   }
   const fmtML = (v) => fmt(v, v >= 10 ? 1 : v >= 1 ? 2 : v >= 0.01 ? 3 : 4);
 
@@ -141,7 +142,7 @@
     return out;
   }
 
-  const api = { parseNum, fmt, fmtML, parseUnit, criPeriod, weightError, bandValue, doseCheck, amountFor, toBase,
+  const api = { setLocale(l) { LOCALE = l; }, parseNum, fmt, fmtML, parseUnit, criPeriod, weightError, bandValue, doseCheck, amountFor, toBase,
     volumeFor, tabletsFor, tabText, dilution, criMgPerHour, cri, WEIGHT_MAX, WEIGHT_WARN, BLOCK_FACTOR };
   if (typeof module !== "undefined" && module.exports) module.exports = api;
   else root.Calc = api;

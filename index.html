@@ -14,6 +14,7 @@
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" href="icon-192.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
+<script>try{var s=JSON.parse(localStorage.getItem("vd.set")||"{}"),d=document.documentElement,th=s.theme||"light";if(th==="auto")th=matchMedia("(prefers-color-scheme: dark)").matches?"dark":"light";d.dataset.theme=th==="dark"?"dark":"light";d.dataset.size=s.size||"n";if(s.lang==="en")d.lang="en"}catch(e){}</script>
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -21,8 +22,9 @@
   <div class="wrap top-row">
     <div class="brand">
       <img src="icon-192.png" alt="" width="36" height="36">
-      <div><h1>VetDoz <span>Pro</span></h1><p>Veteriner Doz &amp; Klinik Asistanı</p></div>
+      <div><h1 data-notr>VetDoz <span>Pro</span></h1><p>Veteriner Doz &amp; Klinik Asistanı</p></div>
     </div>
+    <button type="button" class="gear" id="gear" aria-label="Ayarlar"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.8l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.8-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1.1-1.5 1.7 1.7 0 00-1.8.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.8 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1.1 1.7 1.7 0 00-.3-1.8l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.8.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.8-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.8V9a1.7 1.7 0 001.5 1H21a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg></button>
     <nav class="tabs" aria-label="Bölümler">
       <button type="button" data-tab="doz" class="on">
         <svg viewBox="0 0 24 24"><path d="M18 2l4 4M15 5l4 4M17 7l-9.5 9.5L4 20l3.5-3.5M12 8l4 4M9 11l2 2M7 13l4 4M3 21l1-1"/></svg><span>Dozlar</span></button>
@@ -69,6 +71,7 @@
   <section id="tab-acil" class="tab" hidden></section>
   <section id="tab-liste" class="tab" hidden></section>
   <section id="tab-arac" class="tab" hidden></section>
+  <section id="tab-ayar" class="tab" hidden></section>
 </main>
 
 <footer class="wrap foot">
@@ -81,6 +84,8 @@
 
 <script src="drugs.js"></script>
 <script src="calc.js"></script>
+<script src="i18n-drugs.js"></script>
+<script src="i18n.js"></script>
 <script src="app.js"></script>
 </body>
 </html>

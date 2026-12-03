@@ -1,7 +1,9 @@
-/* VetDoz Pro 3.0 – arayüz */
+/* VetDoz Pro 3.3 – arayüz */
 (function () {
   "use strict";
   const C = window.Calc, { fmt, fmtML, parseNum } = C;
+  const I = window.I18N, T = I.t, SET = I.settings;
+  C.setLocale(I.locale);
   const $ = (s, el) => (el || document).querySelector(s);
   const $$ = (s, el) => Array.from((el || document).querySelectorAll(s));
   const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -21,7 +23,7 @@
   const INDEX = DRUGS.map((d) => ({ d, name: norm(d.n), all: norm([d.n, d.a, d.alias, d.cat].join(" ")) }));
 
   const state = {
-    sp: "k", kgText: "", kg: null, tab: "doz", q: "", cat: "",
+    sp: SET.sp === "d" ? "d" : "k", kgText: "", kg: null, tab: "doz", q: "", cat: "",
     sel: null,
     fav: store.get("vd.fav", []).filter((n) => BY_NAME.has(n)),
     recent: store.get("vd.recent", []).filter((n) => BY_NAME.has(n)),
@@ -166,7 +168,7 @@
 
   function sourcesHtml(d) {
     const items = d.src.map((k) => SRC[k]).filter(Boolean)
-      .map(([t, u]) => (u ? '<li><a href="' + esc(encodeURI(u)) + '" target="_blank" rel="noopener">' + esc(t) + "</a></li>" : "<li>" + esc(t) + "</li>")).join("");
+      .map(([t, u]) => (u ? '<li><a href="' + esc(encodeURI(u)) + '" target="_blank" rel="noopener">' + "<span>" + esc(t) + "</span></a></li>" : "<li><span>" + esc(t) + "</span></li>")).join("");
     return items ? "<details><summary>Kaynaklar (" + d.src.length + ")</summary><div><ul class=\"src\">" + items +
       '</ul><p class="muted">Kaynaklar dozlar içindir; hazır konsantrasyon seçenekleri yaygın formlardır, kutudan doğrulayın.</p></div></details>' : "";
   }
@@ -189,8 +191,8 @@
       box.innerHTML = h; return;
     }
     if (d.status === "unverified")
-      h += '<p class="msg danger"><strong>KAYNAK DOĞRULANAMADI – klinik kaydı.</strong> ' + esc(d.why) + " Doz eski sürümden aynen alınmıştır.</p>";
-    (d.warn || []).forEach((w) => { h += '<p class="msg danger">' + esc(w) + "</p>"; });
+      h += '<p class="msg danger"><strong>KAYNAK DOĞRULANAMADI – klinik kaydı.</strong> ' + "<span>" + esc(d.why) + "</span> Doz eski sürümden aynen alınmıştır.</p>";
+    (d.warn || []).forEach((w) => { h += '<p class="msg danger"><span>' + esc(w) + "</span></p>"; });
 
     if (!reg) {
       const other = state.sp === "k" ? "d" : "k";
@@ -236,9 +238,8 @@
     h += '</div><div id="result" aria-live="polite"></div>';
 
     const info = [];
-    (d.note || []).forEach((n) => info.push("<li>" + esc(n) + "</li>"));
+    (d.note || []).forEach((n) => info.push("<li><span>" + esc(n) + "</span></li>"));
     h += '<div class="card stack">' + (info.length ? '<ul class="notes">' + info.join("") + "</ul>" : "") +
-      (d.old ? '<p class="msg warn"><strong>Eski sürümden fark:</strong> ' + esc(d.old) + "</p>" : "") +
       (sourcesHtml(d) || '<p class="muted">Bu kayıt için kaynak yok.</p>') + "</div></div>";
     box.innerHTML = h;
     renderResult();
@@ -296,7 +297,7 @@
   }
 
   function syringe(ml) {
-    if (!(ml > 0) || ml > 50) return "";
+    if (!SET.syr || !(ml > 0) || ml > 50) return "";
     const sizes = [[1, 0.1, 0.02], [3, 0.5, 0.1], [5, 1, 0.2], [10, 1, 0.5], [20, 5, 1], [50, 10, 2]];
     const [size, major, minor] = sizes.find((s) => ml <= s[0] + 1e-9);
     const x0 = 46, w = 330, X = (v) => x0 + (v / size) * w;
@@ -434,7 +435,7 @@
         state.fav = state.fav.includes(d.n) ? state.fav.filter((n) => n !== d.n) : [...state.fav, d.n];
         store.set("vd.fav", state.fav); renderDetail(); renderList(); break;
       case "add": { const e = entry(); if (e) { state.list.push(e); saveList(); toast("Listeye eklendi"); } break; }
-      case "copy": { const e = entry(); if (e) copy([e.sp, e.kg].filter(Boolean).join(" · ") + "\n" + entryText(e)); break; }
+      case "copy": { const e = entry(); if (e) copy(T([e.sp, e.kg].filter(Boolean).join(" · ") + "\n" + entryText(e))); break; }
       case "dilute": showTab("arac"); setField("dStock", sel.form.c); break;
       case "cri": {
         const reg = regs(d)[sel.ri], period = C.criPeriod(reg);
@@ -479,7 +480,7 @@
     $("#cprTable").addEventListener("change", (ev) => {
       const s = ev.target.closest("select[data-cpr]"); if (!s) return;
       let v = s.value;
-      if (v === "other") { v = parseNum(window.prompt("Ampuldeki konsantrasyon (mg/mL, U/mL veya mEq/mL):", "")); }
+      if (v === "other") { v = parseNum(window.prompt(T("Ampuldeki konsantrasyon (mg/mL, U/mL veya mEq/mL):"), "")); }
       if (Number(v) > 0) { cprConc[s.dataset.cpr] = Number(v); store.set("vd.cpr", cprConc); }
       renderAcil();
     });
@@ -553,9 +554,9 @@
     renderListTab();
   }
   function listText() {
-    return ["VetDoz Pro – " + new Date().toLocaleDateString("tr-TR"), state.patient ? "Hasta: " + state.patient : "", ""]
-      .concat(state.list.map((e, i) => (i + 1) + ") " + entryText(e) + "\n  " + [e.sp, e.kg].filter(Boolean).join(" · ")))
-      .concat(["", "Hekim kontrolü gerektirir."]).filter((x, i) => x !== "" || i > 1).join("\n");
+    return ["VetDoz Pro – " + new Date().toLocaleDateString(I.locale), state.patient ? T("Hasta:") + " " + state.patient : "", ""]
+      .concat(state.list.map((e, i) => (i + 1) + ") " + T(entryText(e) + "\n  " + [e.sp, e.kg].filter(Boolean).join(" · "))))
+      .concat(["", T("Hekim kontrolü gerektirir.")]).filter((x, i) => x !== "" || i > 1).join("\n");
   }
   function buildListTab() {
     $("#tab-liste").innerHTML = '<div class="card stack"><h2>Hasta ilaç listesi</h2><p class="print-only" id="printDate"></p>' +
@@ -567,8 +568,8 @@
       if (b.dataset.del != null) { state.list.splice(Number(b.dataset.del), 1); saveList(); }
       else if (b.dataset.act === "copy") copy(listText());
       else if (b.dataset.act === "wa") window.open("https://wa.me/?text=" + encodeURIComponent(listText()), "_blank", "noopener");
-      else if (b.dataset.act === "print") { $("#printDate").textContent = "VetDoz Pro · " + new Date().toLocaleDateString("tr-TR") + " · Hekim kontrolü gerektirir."; window.print(); }
-      else if (b.dataset.act === "clear" && window.confirm("Liste ve hasta adı silinsin mi?")) { state.list = []; state.patient = ""; $("#patient").value = ""; store.set("vd.patient", "", session); saveList(); }
+      else if (b.dataset.act === "print") { $("#printDate").textContent = "VetDoz Pro · " + new Date().toLocaleDateString(I.locale) + " · Hekim kontrolü gerektirir."; window.print(); }
+      else if (b.dataset.act === "clear" && window.confirm(T("Liste ve hasta adı silinsin mi?"))) { state.list = []; state.patient = ""; $("#patient").value = ""; store.set("vd.patient", "", session); saveList(); }
     });
   }
   function renderListTab() {
@@ -586,11 +587,11 @@
   const field = (id, label, ph) => '<label class="field"><span>' + label + '</span><input id="' + id + '" type="text" inputmode="decimal" autocomplete="off" placeholder="' + (ph || "") + '"></label>';
   function buildTools() {
     $("#tab-arac").innerHTML = '<div class="cols">' +
-      '<div class="card stack" id="criCard"><h2>CRI (sürekli infüzyon)</h2><div class="grid2">' + field("cKg", "Ağırlık (kg)") + field("cDose", "Doz") +
+      '<div class="card stack" id="criCard"><h2>CRI (sürekli infüzyon)</h2><p class="muted">Bir ilacı serum içinde saatlerce sabit hızda vermek için. Doz ve konsantrasyonu girin; torba ve sıvı hızını da girerseniz torbaya kaç mL ilaç ekleyeceğinizi gösterir.</p><div class="grid2">' + field("cKg", "Ağırlık (kg)") + field("cDose", "Doz") +
       '<label class="field"><span>Doz birimi</span><select id="cUnit"><option>mcg/kg/dk</option><option>mcg/kg/saat</option><option>mg/kg/saat</option><option>mg/kg/gün</option></select></label>' +
       field("cConc", "İlaç konsantrasyonu (mg/mL)") + field("cBag", "Torba hacmi (mL)", "isteğe bağlı") + field("cRate", "Sıvı hızı (mL/saat)", "isteğe bağlı") + '</div><div id="cOut"></div></div>' +
-      '<div class="stack"><div class="card stack"><h2>Seyreltme</h2><div class="grid2">' + field("dStock", "Eldeki (mg/mL)") + field("dTarget", "Hedef (mg/mL)") + field("dFinal", "Hazırlanacak toplam (mL)") + '</div><div id="dOut"></div></div>' +
-      '<div class="card stack"><h2>Flakon sulandırma</h2><div class="grid2">' + field("fMg", "Flakondaki miktar (mg)") + field("fMl", "Toplam son hacim (mL)") + field("fC", "veya istenen mg/mL") + '</div><div id="fOut"></div></div></div></div>';
+      '<div class="stack"><div class="card stack"><h2>Seyreltme</h2><p class="muted">Çok küçük hacimleri (ör. 0,03 mL) doğru çekebilmek için ilacı seyreltin. Eldeki ve hedef konsantrasyonu girin; ne kadar ilaç ve ne kadar sıvı karıştıracağınızı söyler.</p><div class="grid2">' + field("dStock", "Eldeki (mg/mL)") + field("dTarget", "Hedef (mg/mL)") + field("dFinal", "Hazırlanacak toplam (mL)") + '</div><div id="dOut"></div></div>' +
+      '<div class="card stack"><h2>Flakon sulandırma</h2><p class="muted">Toz flakona sıvı ekledikten sonra ilacın kaç mg/mL olduğunu bulur; sonucu ilaç sayfasında “Toz flakon sulandırdım” bölümüne yazabilirsiniz.</p><div class="grid2">' + field("fMg", "Flakondaki miktar (mg)") + field("fMl", "Toplam son hacim (mL)") + field("fC", "veya istenen mg/mL") + '</div><div id="fOut"></div></div></div></div>';
     $("#tab-arac").addEventListener("input", (e) => { if (e.target.id === "cKg") e.target.dataset.touched = "1"; renderTools(); });
   }
   function setField(id, v) { const el = $("#" + id); el.value = typeof v === "number" ? String(Math.round(v * 1e4) / 1e4).replace(".", ",") : v; renderTools(); }
@@ -615,10 +616,49 @@
     else out("fOut", "");
   }
 
+  /* ───────── Ayarlar ───────── */
+  const VERSION = "3.4";
+  function seg(key, opts) {
+    return '<div class="seg" role="group">' + opts.map(([v, l]) => '<button type="button" data-set="' + key + '" data-val="' + esc(String(v)) + '" aria-pressed="' + (String(SET[key]) === String(v)) + '" class="' + (String(SET[key]) === String(v) ? "on" : "") + '">' + l + "</button>").join("") + "</div>";
+  }
+  function buildSettings() {
+    $("#tab-ayar").innerHTML = '<div class="stack narrow"><div class="card stack"><h2>Ayarlar</h2>' +
+      "<h3>Görünüm</h3>" +
+      '<div class="setrow"><span>Tema</span>' + seg("theme", [["light", "Aydınlık"], ["dark", "Karanlık"], ["auto", "Otomatik"]]) + "</div>" +
+      '<div class="setrow"><span>Dil</span>' + seg("lang", [["tr", "Türkçe"], ["en", "English"]]) + "</div>" +
+      '<div class="setrow"><span>Yazı boyutu</span>' + seg("size", [["n", "Normal"], ["l", "Büyük"], ["xl", "Çok büyük"]]) + "</div>" +
+      "<h3>Hesaplama</h3>" +
+      '<div class="setrow"><span>Açılışta seçili tür</span>' + seg("sp", [["k", "Kedi"], ["d", "Köpek"]]) + "</div>" +
+      '<div class="setrow"><span>Şırınga önizlemesini göster</span>' + seg("syr", [[true, "Açık"], [false, "Kapalı"]]) + "</div>" +
+      "<h3>Veriler</h3>" +
+      '<p class="muted">Bu bilgiler yalnızca bu cihazda saklanır.</p>' +
+      '<div><button type="button" data-act="wipe">Favorileri, son kullanılanları ve kayıtlı konsantrasyonları temizle</button></div>' +
+      "<h3>Hakkında</h3>" +
+      '<p class="muted"><span data-notr>VetDoz Pro</span> · Sürüm ' + VERSION + " · " + esc(DATA_DATE) + " · " + DRUGS.length + " kayıt</p>" +
+      '<p class="muted"><a href="kontrol.html">Tüm doz tablosu ve kaynaklar</a></p></div></div>';
+    $("#tab-ayar").addEventListener("click", (ev) => {
+      const b = ev.target.closest("button"); if (!b) return;
+      if (b.dataset.set) {
+        const k = b.dataset.set; let v = b.dataset.val;
+        if (k === "syr") v = v === "true";
+        I.save({ [k]: v });
+        if (k === "lang") { location.reload(); return; }
+        if (k === "theme" || k === "size") I.applyTheme();
+        $$('[data-set="' + k + '"]', $("#tab-ayar")).forEach((x) => { const on = x === b; x.classList.toggle("on", on); x.setAttribute("aria-pressed", on); });
+        if (k === "syr") renderResult();
+      } else if (b.dataset.act === "wipe" && window.confirm(T("Favorileriniz, son kullanılanlar ve kayıtlı konsantrasyonlar silinsin mi?"))) {
+        ["vd.fav", "vd.recent", "vd.form", "vd.cpr"].forEach((k) => { try { localStorage.removeItem(k); } catch (e) { /* yok */ } });
+        state.fav = []; state.recent = []; Object.keys(cprConc).forEach((k) => delete cprConc[k]);
+        renderList(); renderDetail(); renderAcil(); toast("Silindi");
+      }
+    });
+  }
+
   /* ───────── Genel ───────── */
   function showTab(t) {
     state.tab = t;
     $$(".tabs button").forEach((b) => b.classList.toggle("on", b.dataset.tab === t));
+    $("#gear").classList.toggle("on", t === "ayar");
     $$("main .tab").forEach((s) => { s.hidden = s.id !== "tab-" + t; });
     if (t === "liste") renderListTab();
     window.scrollTo(0, 0);
@@ -670,8 +710,11 @@
   $("#peek").addEventListener("click", () => $("#result").scrollIntoView({ block: "center", behavior: "smooth" }));
   $("#dataDate").textContent = DATA_DATE;
   $("#drugCount").textContent = DRUGS.length;
-  buildAcil(); buildListTab(); buildTools();
+  buildAcil(); buildListTab(); buildTools(); buildSettings();
+  $("#gear").addEventListener("click", () => showTab(state.tab === "ayar" ? "doz" : "ayar"));
+  $$("[data-sp]").forEach((b) => b.classList.toggle("on", b.dataset.sp === state.sp));
   renderCats(); renderList(); renderDetail(); setWeight(""); saveList();
+  I.start();
   if (history.state && history.state.drug) history.replaceState(null, "");
   head();
 
