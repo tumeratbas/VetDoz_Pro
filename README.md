@@ -105,8 +105,8 @@ Sağ üstteki dişli simgesinden erişilir; tüm ayarlar yalnızca kullanıcın�
 Proje derleme adımı veya harici bağımlılık içermez; saf HTML, CSS ve JavaScript'tir.
 
 ```bash
-git clone https://github.com/<kullanici-adi>/<depo-adi>.git
-cd <depo-adi>
+git clone https://github.com/tumeratbas/VetDoz_Pro.git
+cd VetDoz_Pro
 python3 -m http.server 8000
 ```
 
